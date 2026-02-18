@@ -1,0 +1,204 @@
+/* ===== Sidebar Container ===== */
+.sidebar {
+  width: 260px;
+  height: calc(100vh - 64px);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  color: #1e293b;
+}
+
+/* ===== Header ===== */
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.sidebar-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* ===== Create Button ===== */
+.create-btn {
+  background: #2563eb;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.create-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ===== Project List ===== */
+.project-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Scrollbar minimal */
+.project-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.project-list::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+/* ===== Project Item ===== */
+.project-item {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+
+  background: transparent;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+/* Hover */
+.project-item:hover {
+  background: #f3f4f6;
+}
+
+/* Active Item */
+.project-item.active {
+  background: #eef2ff;
+}
+
+/* Left Accent Bar */
+.project-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  border-radius: 4px;
+  background: #4f46e5;
+}
+
+/* ===== Project Info ===== */
+.project-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.project-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f2937;
+
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-date {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* ===== Actions ===== */
+.project-actions {
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.project-item:hover .project-actions {
+  opacity: 1;
+}
+
+/* Action Buttons */
+.project-actions button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: #94a3b8;
+  transition: 0.2s ease;
+}
+
+.project-actions button:hover {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+/* ===== Empty Text ===== */
+.empty-text {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 10px;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 220px;
+    padding: 20px 14px;
+  }
+
+  .project-name {
+    max-width: 130px;
+  }
+}
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+    padding: 18px 12px;
+  }
+
+  .sidebar-header h3 {
+    font-size: 14px;
+  }
+
+  .create-btn {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .project-name {
+    max-width: 110px;
+  }
+}
+@media (max-width: 640px) {
+  .sidebar {
+    position: fixed;
+    top: 64px;
+    left: -100%;
+    height: calc(100vh - 64px);
+    width: 240px;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+}

@@ -1,0 +1,171 @@
+/* ===== TABLE CONTAINER ===== */
+.task-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  font-size: 14px;
+}
+
+/* ===== HEADER ===== */
+.task-table thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  color: #6b7280;
+  padding: 10px 16px;
+}
+
+/* ===== ROW STYLE ===== */
+.task-row {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+.task-row td {
+  padding: 16px;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.task-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== TITLE ===== */
+.task-title {
+  font-weight: 600;
+  color: #111827;
+}
+
+/* ===== DESCRIPTION ===== */
+.task-desc {
+  color: #6b7280;
+}
+
+/* ===== STATUS SELECT ===== */
+.status-select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* ===== ACTION BUTTONS ===== */
+.task-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-btn {
+  background: #eef2ff;
+  color: #4f46e5;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.edit-btn:hover {
+  background: #e0e7ff;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: #fecaca;
+}
+@media (max-width: 1024px) {
+  .task-table {
+    font-size: 13px;
+  }
+
+  .task-row td {
+    padding: 14px;
+  }
+
+  .edit-btn,
+  .delete-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 768px) {
+
+  .task-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .task-table thead,
+  .task-table tbody,
+  .task-table tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .task-row td {
+    padding: 12px;
+  }
+
+  .task-actions {
+    gap: 6px;
+  }
+}
+@media (max-width: 480px) {
+
+  .task-table thead {
+    display: none; /* Hide header */
+  }
+
+  .task-table,
+  .task-table tbody,
+  .task-row {
+    display: block;
+    width: 100%;
+  }
+
+  .task-row {
+    margin-bottom: 14px;
+    padding: 14px;
+  }
+
+  .task-row td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border: none;
+  }
+
+  .task-row td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6b7280;
+  }
+
+  .task-actions {
+    justify-content: flex-start;
+  }
+}
